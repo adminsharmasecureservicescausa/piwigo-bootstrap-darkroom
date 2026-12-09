@@ -31,6 +31,14 @@ pwg_set_session_var('show_metadata', true);
 $video_ext = array('mp4','m4v');
 $conf['file_ext'] = array_merge ($conf['file_ext'], $video_ext, array_map('strtoupper', $video_ext));
 
+// file extensions that get a video indicator on thumbnails. Can be overridden in local config.
+if (!isset($conf['bootstrap_darkroom_video_ext']))
+{
+  $conf['bootstrap_darkroom_video_ext'] = array(
+    'mp4', 'm4v', 'mov', 'webm', 'ogv', 'avi', 'mkv', 'mpg', 'mpeg', 'wmv', 'flv', '3gp', 'mts', 'm2ts'
+  );
+}
+
 $controller = new \BootstrapDarkroom\ThemeController();
 
 

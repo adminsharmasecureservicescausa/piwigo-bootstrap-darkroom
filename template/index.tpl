@@ -335,11 +335,19 @@ $(document).ajaxComplete(function() {
 {/if}
 {/strip}{/footer_script}
 {/if}
+{if !isset($loaded_plugins['piwigo-videojs']) && (isset($GThumb) || isset($GDThumb)) && isset($thumbnails)}
 {footer_script require="jquery"}{strip}
-{if !isset($loaded_plugins['piwigo-videojs']) && (isset($GThumb) || isset($GDThumb))}
+var videoUrls = [{foreach from=$thumbnails item=thumbnail}{if isset($thumbnail.file_ext) && in_array($thumbnail.file_ext, $BD_VIDEO_EXT)}'{$thumbnail.URL|escape:'javascript'}',{/if}{/foreach}];
 function addVideoIndicator() {
-  $('img.thumbnail[src*="pwg_representative"]').each(function() {
-    $(this).closest('li').append('<i class="fas fa-file-video fa-2x video-indicator" aria-hidden="true" style="position: absolute; top: 10px; left: 10px; z-index: 100; color: #fff;"></i>');
+  $('img.thumbnail').each(function() {
+    var li = $(this).closest('li');
+    if (li.find('.video-indicator').length > 0) {
+      return;
+    }
+    var href = $(this).closest('a').attr('href') || li.find('a').first().attr('href');
+    if (-1 != videoUrls.indexOf(href)) {
+      li.append('<i class="fas fa-file-video fa-2x video-indicator" aria-hidden="true" style="position: absolute; top: 10px; left: 10px; z-index: 100; color: #fff;"></i>');
+    }
   });
 }
 $(document).ready(function() {
@@ -348,12 +356,8 @@ $(document).ready(function() {
 $(document).ajaxComplete(function() {
   addVideoIndicator();
 });
-{else}
-$('.card-thumbnail').find('img[src*="pwg_representative"]').each(function() {
-  $(this).closest('div').append('<i class="fas fa-file-video fa-2x video-indicator" aria-hidden="true" style="position: absolute; top: 10px; left: 10px; z-index: 100; color: #fff;"></i>');
-});
-{/if}
 {/strip}{/footer_script}
+{/if}
         <!-- End of thumbnails -->
 {else if !empty($SEARCH_ID)}
         <div class="mcs-no-result">

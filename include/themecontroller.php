@@ -56,6 +56,7 @@ class ThemeController {
         }
 
         $template->assign('theme_config', $this->config);
+        $template->assign('BD_VIDEO_EXT', array_map('strtolower', $conf['bootstrap_darkroom_video_ext']));
     }
 
     public function showUpgradeWarning() {
