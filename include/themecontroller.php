@@ -56,6 +56,7 @@ class ThemeController {
         }
 
         $template->assign('theme_config', $this->config);
+        $template->assign('BD_VIDEO_EXT', array_map('strtolower', $conf['bootstrap_darkroom_video_ext']));
     }
 
     public function showUpgradeWarning() {
@@ -187,6 +188,9 @@ class ThemeController {
             SELECT 
               id,
               file,
+              representative_ext,
+              name,
+              comment,
               width,
               height,
               date_creation,
@@ -231,6 +235,8 @@ class ThemeController {
                 'SIZE' => $row['width'].'x'.$row['height'],
                 'PATH' => $row['path'],
                 'DATE_CREATED' => $row['date_creation'],
+                'file_ext' => strtolower(get_extension($row['file'])),
+                'path_ext' => strtolower(get_extension($row['path'])),
             ));
 
             $tpl_thumbnails_var[] = $tpl_var;

@@ -128,6 +128,25 @@ body {
   width: auto;
 }
 
+.card-thumbnail.file-ext-svg img.thumb-img,
+.card-thumbnail.path-ext-svg img.thumb-img {
+  object-fit: contain;
+  height: 255px;
+}
+
+#carousel-container img.path-ext-svg,
+#carousel-container img.file-ext-svg {
+  width: 100px;
+  height: 100px;
+}
+
+#theImage img.path-ext-svg,
+#theImage img.file-ext-svg {
+  min-width: 100px;
+  max-width: 200px;
+  max-height: 200px;
+}
+
 .form-control-plaintext {
   color: inherit;
 }
@@ -1204,6 +1223,220 @@ ul.thumbnailCategories {
 
 #theAdditionalPage .navbar-contextual .nav-breadcrumb > a {
   padding-right: 0.5rem;
+}
+
+#TagsGroupRemoveTag img{
+  display:none;
+}
+
+#TagsGroupRemoveTag i{
+  transform: rotate(45deg);
+  margin: 5px;
+  font-size: 15px;
+}
+
+/*Search*/
+.search-in-set-button p{
+  margin-bottom:0;
+  color:unset;
+}
+
+.search-in-set-button a{
+  color:unset;
+}
+
+.search-in-set-button a:hover{
+  text-decoration:none;
+}
+
+.search-in-set-button i{
+  margin-right:5px;
+}
+
+
+/* Css for search in set button */
+.mcs-side-results {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+  margin: 0px;
+}
+
+.mcs-side-results > div {
+
+  box-shadow: 0px 2px #00000024;
+  position: relative;
+  padding: 4px 10px;
+  border-radius: 5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  margin-right: 10px;
+  color: #777;
+  width: fit-content;
+}
+
+.mcs-side-results > div:hover {
+  background: #eee;
+  color: #777;
+}
+
+.mcs-side-results > div:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.mcs-side-results > div p{
+  margin: 0 0 0 10px;
+  white-space: nowrap;
+  font-size: 15px;
+}
+
+.mcs-side-results .mcs-side-badge {
+  border-radius: 25px;
+  font-weight: 700;
+  color: #fafafa;
+  margin-left: 5px;
+  padding: 2px 5px!important;
+  font-size: 10px;
+  background: #777;
+}
+
+.mcs-side-results.search-in-set-button p {
+  margin:0;
+}
+
+.mcs-side-results.search-in-set-button a {
+  color:#777;
+  font-weight:600;
+}
+
+.mcs-side-results.search-in-set-button a::before {
+  margin-right:10px;
+}
+
+.mcs-side-results.search-in-set-button a:hover {
+  color:#777;
+  font-weight:600;
+  text-decoration: none;
+}
+.mcs-no-result{
+  margin:20vh 0;
+}
+
+.mcs-container{
+  margin:0;
+  margin-top:20px;
+}
+
+.filetypes-option label,
+.added_by-option label,
+.date_posted-option label{
+  margin-bottom:0;
+}
+
+.filetypes-option input:checked + label .checked-icon, 
+.added_by-option input:checked + label .checked-icon, 
+.date_posted-option input:checked + label .checked-icon{
+  margin-top:0;
+}
+
+.bmd-form-group .bmd-label-static{
+  display:none;
+}
+
+.action-buttons{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  margin: 20px 0;
+  padding:0;
+}
+
+h3.related-tags-title{
+  margin:0 15px;
+  font-weight:400;
+  font-size:20px;
+}
+
+span.related-tags{
+  padding:4px 12px;
+  margin:3px;
+  border-radius:15px;
+  font-size:15px;
+}
+
+span.related-tags a{
+  font-weight:700;
+  text-decoration:none;
+}
+
+span.related-tags .tag-counter{
+  display: inline-block;
+  margin-left:9px;
+  font-weight:700;
+}
+
+#relatedTagsBox.switchBox A {
+  padding:unset;
+  display:block;
+}
+
+#selected-tags-container{
+  margin:0 15px;
+  /* display: flex;
+  flex-wrap: wrap; */
+}
+
+#selected-tags-container .selected-related-tag {
+  border-radius:15px;
+  padding:5px 10px;
+  /* padding-right:5px; */
+  margin-right:5px;
+  height:fit-content;
+  display:inline-flex;
+}
+
+#selected-tags-container .selected-related-tag.unique-tag{
+  padding-right:10px;
+}
+
+#selected-tags-container .selected-related-tag a{
+  font-weight: 700;
+  font-size: 12px;
+}
+
+#selected-tags-container .selected-related-tag a.selected-related-tag-remove:hover{
+  text-decoration:none;
+}
+
+#selected-tags-container .selected-related-tag .gallery-icon-cancel{
+  rotate:45deg;
+  margin-left:5px;
+}
+
+.related-tag-condition{
+  border-radius:5px;
+  margin:2px 5px 0 15px;
+  font-weight:900;
+  font-size:20px;
+  padding:0 5px;
+}
+
+#breadcrumb{
+  display:flex;
+  align-items: baseline;
+}
+
+@media (max-width: 600px) {
+  #breadcrumb{
+    flex-direction:column;
+  }
+}
+
+.navbar-brand .selected-related-tag a:first-child::before{
+  content:unset;
 }
 
 /*# sourceMappingURL=theme.css.map */

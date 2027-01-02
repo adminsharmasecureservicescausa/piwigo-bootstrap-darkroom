@@ -16,7 +16,9 @@ $themeconf = array(
     'load_parent_css' => false,
     'load_parent_local_head' => true,
     'local_head' => 'local_head.tpl',
-    'url' => 'https://kuther.net/'
+    'url' => 'https://kuther.net/',
+    'colorscheme' => 'dark',
+    'use_standard_pages' => false,
 );
 
 //debug
@@ -29,5 +31,59 @@ pwg_set_session_var('show_metadata', true);
 $video_ext = array('mp4','m4v');
 $conf['file_ext'] = array_merge ($conf['file_ext'], $video_ext, array_map('strtoupper', $video_ext));
 
+// file extensions that get a video indicator on thumbnails. Can be overridden in local config.
+if (!isset($conf['bootstrap_darkroom_video_ext']))
+{
+  $conf['bootstrap_darkroom_video_ext'] = array(
+    'mp4', 'm4v', 'mov', 'webm', 'ogv', 'avi', 'mkv', 'mpg', 'mpeg', 'wmv', 'flv', '3gp', 'mts', 'm2ts'
+  );
+}
+
 $controller = new \BootstrapDarkroom\ThemeController();
+
+
+// Define if skin is clear or dark
+$clear_skins = array(
+    'bootstrap-default',
+    'material-amber',
+    'material-blue',
+    'material-brown',
+    'material-deep-orange',
+    'material-deep-purple',
+    'material-indigo',
+    'material-light-green',
+    'material-lime',
+    'material-purple',
+    'material-indigo',
+    'material-red',
+    'material-teal',
+    'bootswatch-cerulean',
+    'bootswatch-cosmo',
+    'bootswatch-flatly',
+    'bootswatch-journal',
+    'bootswatch-litera',
+    'bootswatch-lumen',
+    'bootswatch-lux',
+    'bootswatch-materia',
+    'bootswatch-minty',
+    'bootswatch-pulse',
+    'bootswatch-sandstone',
+    'bootswatch-simplex',
+    'bootswatch-sketchy',
+    'bootswatch-spacelab',
+    'bootswatch-united',
+    'bootswatch-yeti',
+);
+// Get value of bootstrap theme and set themeconf to clear or leave as default (dark)
+$closure = \Closure::bind(function &(\BootstrapDarkroom\ThemeController $controller) {
+    return $controller->config;
+}, null, \BootstrapDarkroom\ThemeController::class);
+
+$config = &$closure($controller);
+
+if (in_array($config->bootstrap_theme, $clear_skins))
+{
+    $themeconf['colorscheme'] = 'clear';
+}
+
 $controller->init();

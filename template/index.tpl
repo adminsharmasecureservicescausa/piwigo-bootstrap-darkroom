@@ -14,12 +14,46 @@
 {else}
                 <div class="nav-breadcrumb d-inline-flex">{$TITLE}</div>
 {/if}
+
+{if isset($theme_config->thumbnail_nb_images) and true == $theme_config->thumbnail_nb_images and $NB_ITEMS > 0}<span class="badge badge-secondary nb_items">{$NB_ITEMS}</span>{/if}
+
+  {* We want the badge before the related tags *}
+{if !isset($chronology.TITLE)}
+                <div class="nav-breadcrumb d-inline-flex">{$SELECTED_TAGS_TEMPLATE}</div>
+                <div class="nav-breadcrumb d-inline-flex">{$SELECTED_PEOPLE_TEMPLATE}</div>
+{/if}
             </div>
             <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#secondary-navbar" aria-controls="secondary-navbar" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="fas fa-bars"></span>
             </button>
             <div class="navbar-collapse collapse justify-content-end" id="secondary-navbar">
                 <ul class="navbar-nav">
+{if isset($SEARCH_IN_SET_ACTION) and $SEARCH_IN_SET_ACTION}
+    <li id="cmdSearchInSet" class="nav-item">
+        <a href="{$SEARCH_IN_SET_URL}" title="{'Search in this set'|translate}" class="pwg-state-default pwg-button nav-link"  rel="nofollow">
+            <i class="fas fa-search"></i>
+            <span class="pwg-button-text">{'Search in this set'|translate}</span>
+        </a>
+    </li>
+{/if}
+
+{* We want the related tags action icon on all pages except the index and tag pages*}
+{if isset($RELATED_TAGS_ACTION) and $RELATED_TAGS_ACTION}
+    <li id="cmdRelatedTags" class="nav-item dropdown">
+        <a href="#" title="{'Related tags'|@translate}" class="nav-link dropdown-toggle" data-toggle="dropdown" rel="nofollow">
+            <i class="fas fa-tags"></i>
+            <span class="pwg-button-text">{'Related tags'|@translate}</span>
+        </a>
+        <div class="dropdown-menu dropdown-menu-right" role="menu">
+  {foreach from=$RELATED_TAGS item=tag}
+          <a class="dropdown-item" href="{$tag.URL}" title="{'display photos linked to this tag'|@translate}">
+            {$tag.name}
+          </a>
+  {/foreach}
+        </div>
+    </li>
+{/if}    
+            
 {if !empty($image_orders)}
                     <li class="nav-item dropdown">
                         <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" title="{'Sort order'|@translate}">
@@ -35,7 +69,7 @@
 {if !empty($image_derivatives)}
                     <li class="nav-item dropdown">
                         <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" title="{'Photo sizes'|@translate}">
-                            <i class="far fa-image fa-fw" aria-hidden="true"></i><span class="d-lg-none ml-2">{'Photo sizes'|@translate}</span>
+                            <i class="fas fa-image fa-fw" aria-hidden="true"></i><span class="d-lg-none ml-2">{'Photo sizes'|@translate}</span>
                         </a>
                         <div class="dropdown-menu dropdown-menu-right" role="menu">
 {foreach from=$image_derivatives item=image_derivative name=loop}
@@ -61,7 +95,7 @@
 {if isset($U_CADDIE)}
                     <li class="nav-item">
                         <a class="nav-link" href="{$U_CADDIE}" title="{'Add to caddie'|@translate}">
-                            <i class="fas fa-shopping-basket fa-fw" aria-hidden="true"></i><span class="d-lg-none ml-2">{'Add to caddie'|@translate}</span>
+                            <i class="fas fa-bookmark fa-fw" aria-hidden="true"></i><span class="d-lg-none ml-2">{'Add to caddie'|@translate}</span>
                         </a>
                     </li>
 {/if}
@@ -101,13 +135,13 @@
                         </a>
                         <div class="dropdown-menu dropdown-menu-right">
 {if isset($U_MODE_POSTED)}
-                            <a class="dropdown-item" href="{$U_MODE_POSTED}" title="{'display a calendar by posted date'|@translate}" rel="nofollow">
-                                <i class="fas fa-share-alt fa-fw" aria-hidden="true"></i> {'display a calendar by posted date'|@translate}
+                            <a class="dropdown-item d-block" href="{$U_MODE_POSTED}" title="{'display a calendar by posted date'|@translate}" rel="nofollow">
+                                <i class="fas fa-calendar-plus fa-fw d-inline" aria-hidden="true"></i> {'display a calendar by posted date'|@translate}
                             </a>
 {/if}
 {if isset($U_MODE_CREATED)}
-                            <a class="dropdown-item" href="{$U_MODE_CREATED}" title="{'display a calendar by creation date'|@translate}" rel="nofollow">
-                                <i class="fas fa-camera-retro fa-fw" aria-hidden="true"></i> {'display a calendar by creation date'|@translate}
+                            <a class="dropdown-item d-block" href="{$U_MODE_CREATED}" title="{'display a calendar by creation date'|@translate}" rel="nofollow">
+                                <i class="fas fa-calendar-check fa-fw d-inline" aria-hidden="true"></i> {'display a calendar by creation date'|@translate}
                             </a>
 {/if}
                         </div>
@@ -116,7 +150,7 @@
 {if !empty($PLUGIN_INDEX_BUTTONS)}{foreach from=$PLUGIN_INDEX_BUTTONS item=button}<li>{$button}</li>{/foreach}{/if}
 {if !empty($PLUGIN_INDEX_ACTIONS)}{$PLUGIN_INDEX_ACTIONS}{/if}
 {if ((!empty($CATEGORIES) && !isset($GDThumb)) || (!empty($THUMBNAILS) && !isset($GThumb) && !isset($GDThumb))) && ($theme_config->category_wells == 'never' || ($theme_config->category_wells == 'mobile_only' && get_device() == 'desktop'))}
-                    <li id="btn-grid" class="nav-item{if $smarty.cookies.view != 'list'} active{/if}">
+                    <li id="btn-grid" class="nav-item{if isset($smarty.cookies.view) and $smarty.cookies.view != 'list'} active{/if}">
                         <a class="nav-link" href="javascript:;" title="{'Grid view'|@translate}">
                             <i class="fas fa-th fa-fw"></i><span class="d-lg-none ml-2">{'Grid view'|@translate}</span>
                         </a>
@@ -133,6 +167,12 @@
     </nav>
 
 {include file='infos_errors.tpl'}
+
+{if !empty($SEARCH_ID)}
+    <div class="container{if $theme_config->fluid_width}-fluid{/if}">
+    {include file='themes/default/template/include/search_filters.inc.tpl'}
+    </div>
+{/if}
 
 <div class="container{if $theme_config->fluid_width}-fluid{/if}">
 {if !empty($PLUGIN_INDEX_CONTENT_BEGIN)}{$PLUGIN_INDEX_CONTENT_BEGIN}{/if}
@@ -153,6 +193,28 @@
 {if isset($FILE_CHRONOLOGY_VIEW)}
     {include file=$FILE_CHRONOLOGY_VIEW}
 {/if}
+
+<div class="action-buttons">
+
+{if isset($SEARCH_IN_SET_BUTTON) and $SEARCH_IN_SET_BUTTON}
+    <div class="mcs-side-results search-in-set-button ">
+      <div>
+        <p><a href="{$SEARCH_IN_SET_URL}" class="" rel="nofollow">
+        <i class="fas fa-share-square"></i>
+        {'Search in this set'|translate}</a></p>
+      </div>
+    </div>
+{/if}
+
+{if isset($COMBINABLE_TAGS)}
+{include file='include/related_tags.inc.tpl'}
+{/if}
+
+{if !empty($COMBINABLE_PEOPLE)}
+{include file='include/related_people.inc.tpl'}
+{/if}
+
+</div>
 
 {if !empty($CONTENT_DESCRIPTION)}
     <div id="content-description" class="py-3{if $theme_config->thumbnail_cat_desc == 'simple'} text-center{/if}">
@@ -223,6 +285,8 @@ $(document).ready(function() {
             <a href="{$thumbnail.URL}" data-index="{$idx}" data-name="{$thumbnail.NAME}" data-description="{$thumbnail.DESCRIPTION}" data-src-medium="{$derivative_medium->get_url()}" data-size-medium="{$derivative_medium->get_size_hr()}" data-src-large="{$derivative_large->get_url()}" data-size-large="{$derivative_large->get_size_hr()}" data-src-xlarge="{$derivative_xxlarge->get_url()}" data-size-xlarge="{$derivative_xxlarge->get_size_hr()}"{if preg_match("/(mp4|m4v)$/", $thumbnail.PATH)} data-src-original="{$U_HOME}{$thumbnail.PATH}" data-size-original="{$thumbnail.SIZE}" data-video="true"{else}{/if}></a>
 {assign var=idx value=$idx+1}
 {/foreach}
+
+
 {include file='_photoswipe_js.tpl' selector='#photoSwipeData'}
         </div>
 {footer_script require='jquery' require='photoswipe'}{strip}
@@ -271,11 +335,19 @@ $(document).ajaxComplete(function() {
 {/if}
 {/strip}{/footer_script}
 {/if}
+{if !isset($loaded_plugins['piwigo-videojs']) && (isset($GThumb) || isset($GDThumb)) && isset($thumbnails)}
 {footer_script require="jquery"}{strip}
-{if !isset($loaded_plugins['piwigo-videojs']) && (isset($GThumb) || isset($GDThumb))}
+var videoUrls = [{foreach from=$thumbnails item=thumbnail}{if isset($thumbnail.file_ext) && in_array($thumbnail.file_ext, $BD_VIDEO_EXT)}'{$thumbnail.URL|escape:'javascript'}',{/if}{/foreach}];
 function addVideoIndicator() {
-  $('img.thumbnail[src*="pwg_representative"]').each(function() {
-    $(this).closest('li').append('<i class="fas fa-file-video fa-2x video-indicator" aria-hidden="true" style="position: absolute; top: 10px; left: 10px; z-index: 100; color: #fff;"></i>');
+  $('img.thumbnail').each(function() {
+    var li = $(this).closest('li');
+    if (li.find('.video-indicator').length > 0) {
+      return;
+    }
+    var href = $(this).closest('a').attr('href') || li.find('a').first().attr('href');
+    if (-1 != videoUrls.indexOf(href)) {
+      li.append('<i class="fas fa-file-video fa-2x video-indicator" aria-hidden="true" style="position: absolute; top: 10px; left: 10px; z-index: 100; color: #fff;"></i>');
+    }
   });
 }
 $(document).ready(function() {
@@ -284,13 +356,16 @@ $(document).ready(function() {
 $(document).ajaxComplete(function() {
   addVideoIndicator();
 });
-{else}
-$('.card-thumbnail').find('img[src*="pwg_representative"]').each(function() {
-  $(this).closest('div').append('<i class="fas fa-file-video fa-2x video-indicator" aria-hidden="true" style="position: absolute; top: 10px; left: 10px; z-index: 100; color: #fff;"></i>');
-});
-{/if}
 {/strip}{/footer_script}
+{/if}
         <!-- End of thumbnails -->
+{else if !empty($SEARCH_ID)}
+        <div class="mcs-no-result">
+            <div class="text">
+                <span class="top">{'No results are available.'|@translate}</span>
+                <span class="bot">{'You can try to edit your filters and perform a new search.'|translate}</span>
+            </div>
+        </div>
 {/if}
     </div>
 </div>
