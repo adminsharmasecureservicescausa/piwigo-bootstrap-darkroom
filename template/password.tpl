@@ -59,13 +59,13 @@
                 <div class="form-group">
                     <label for="use_new_pwd" class="col-sm-2 control-label">{if !isset($is_first_login)}{'New password'|@translate}{else}{'Password'|translate}{/if}</label>
                     <div class="col-sm-4">
-                        <input type="password" name="use_new_pwd" id="use_new_pwd" value="" class="form-control" placeholder="">
+                        <input type="password" name="use_new_pwd" id="use_new_pwd" value="" class="form-control" placeholder="{if !isset($is_first_login)}{'New password'|@translate}{else}{'Password'|translate}{/if}">
                     </div>
                 </div>
                 <div class="form-group">
-                    <label for="passwordConf" class="col-sm-2 control-label">{'Confirm Password'|@translate}</label>
+                    <label for="passwordConf" class="col-sm-2 control-label">{if !isset($is_first_login)}{'Confirm new password'|translate}{else}{'Confirm Password'|translate}{/if}</label>
                     <div class="col-sm-4">
-                        <input type="password" name="passwordConf" id="passwordConf" class="form-control" value="" placeholder="">
+                        <input type="password" name="passwordConf" id="passwordConf" class="form-control" value="" placeholder="{if !isset($is_first_login)}{'Confirm new password'|translate}{else}{'Confirm Password'|translate}{/if}">
                     </div>
                 </div>
                 <div class="form-group">
